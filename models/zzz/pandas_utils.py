@@ -14,6 +14,7 @@ from .constants import (
     ZZZ_REGEX_TEAM_CONDITION_TYPES,
     ZZZ_STATS_COLUMNS,
     ZZZ_COLUMNS,
+    ZZZ_REGEN_COLUMNS,
 )
 
 def extract_team_condition(dataFrame: pd.DataFrame) -> None:
@@ -126,6 +127,14 @@ def extract_ascension_stats(dataFrame: pd.DataFrame) -> None:
         subset_data[n] for n in range(2)
     )
 
+def extract_regen_rate(dataFrame: pd.DataFrame) -> None:
+    """function to extract the regen rate of ZZZ characters.
+
+    Args:
+        dataFrame (pd.DataFrame): DataFrame Object containing ZZZ character information
+    """
+    dataFrame[ZZZColumnNames.REGEN] = dataFrame[ZZZ_REGEN_COLUMNS].max(axis=1)
+
 def extract_max_hp_atk_def(dataFrame: pd.DataFrame) -> None:
     """function to calculate the max stats of ZZZ characters
 
@@ -175,6 +184,7 @@ def process_zzz_data(dataFrame: pd.DataFrame) -> pd.DataFrame:
     """
     remove_incomplete_data(dataFrame, ZZZ_INCOMPLETE_CHARACTER_IDS)
     extract_max_hp_atk_def(dataFrame)
+    extract_regen_rate(dataFrame)
     extract_ascension_stats(dataFrame)
     extract_assist(dataFrame)
     extract_team_condition(dataFrame)

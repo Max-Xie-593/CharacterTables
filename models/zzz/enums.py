@@ -27,6 +27,11 @@ class ZZZColumnNames(StrEnum):
     HPGROWTH_STAT = "stats.hp_growth" # hakushin_pandas_normalized
     DEFENSE_STAT = "stats.defence" # hakushin_pandas_normalized
     DEFENSEGROWTH_STAT = "stats.defence_growth" # hakushin_pandas_normalized
+    ANOMALY_MASTERY = "stats.element_abnormal_power" # hakushin_pandas_normalized
+    ANOMALY_PROFICIENCY = "stats.element_mystery" # hakushin_pandas_normalized
+    ENERGY_REGEN = "stats.sp_recover" # hakushin_pandas_normalized
+    DECIBEL_REGEN = "stats.rp_recover" # hakushin_pandas_normalized
+    SHARPNESS_REGEN = "stats.ep_recover" # hakushin_pandas_normalized
 
     ASCENSIONSTAT1 = "ascension_stat_1" # self_created
     ASCENSIONSTAT2 = "ascension_stat_2" # self_created
@@ -34,3 +39,4 @@ class ZZZColumnNames(StrEnum):
     TEAMCONDITION1 = "team_condition_1" # self_created
     TEAMCONDITION2 = "team_condition_2" # self_created
     TEAMCONDITION3 = "team_condition_3" # self_created
+    REGEN = "regen_rate" # self_created

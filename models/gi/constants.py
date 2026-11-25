@@ -96,33 +96,3 @@ GI_SPECIAL_ENUMS_COLUMNS: Final[Mapping] = {
     GIColumnNames.WEAPONTYPE: WeaponType,
     GIColumnNames.ASCENSIONSTAT: SpecialStat
 }
-
-GI_CHARACTER_INCLUDE_FIELDS: Final[Mapping] = {
-    # General enums
-    CharacterTableColumnNames.ID:       True,   # "id"
-    CharacterTableColumnNames.NAME:     True,   # "name"
-    CharacterTableColumnNames.RARITY:   True,   # "rarity"
-    CharacterTableColumnNames.BIRTHDAY: True,   # "birthday" — keep whole {month, day} object
-    # GI Layer 1 enums
-    GIColumnNames.ELEMENT:              True,   # "element"
-    GIColumnNames.WEAPONTYPE:           True,   # "weapon_type"
-    GIColumnNames.RELEASEDATE:          True,   # "release"
-    GIColumnNames.REGION:               True,   # "region"
-    GIColumnNames.ASCENSIONSTAT:        True,   # "special_stat" — used by convert_special_enums  ← top-level key (see open question below)
-    # talents — only "cost" per entry; no enum for bare "cost" here
-    GIColumnNames.TALENTS: {"__all__": {"cost"}},
-    # upgrade — sub-keys are dot-path enums; use string literals for the bare sub-keys
-    # GIColumnNames.CHARACTER_BASESTATS = "upgrade.base_stats" (dot-path, not usable)
-    "upgrade": {
-        "base_stats",   # no bare enum
-        "promotes",     # no bare enum
-    },
-    # info — sub-keys are dot-path enums; use string literals
-    # GIColumnNames.CHARACTER_VOICE = "info.cv", TITLE = "info.title", etc.
-    "info": {
-        "cv",           # no bare enum
-        "title",        # no bare enum
-        "constellation",# no bare enum
-        "native",       # no bare enum
-    },
-}

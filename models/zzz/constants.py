@@ -41,12 +41,20 @@ ZZZ_AGENT_INCLUDE_FIELDS: Final[Mapping] = {
 
     # stats — 6 stat fields used; enum values are dot-paths
     "stats": {
-        "attack",           # ZZZColumnNames.ATTACK_STAT       = "stats.attack"
-        "attack_growth",    # ZZZColumnNames.ATTACKGROWTH_STAT = "stats.attack_growth"
-        "hp_max",           # ZZZColumnNames.HP_STAT           = "stats.hp_max"
-        "hp_growth",        # ZZZColumnNames.HPGROWTH_STAT     = "stats.hp_growth"
-        "defence",          # ZZZColumnNames.DEFENSE_STAT      = "stats.defence"
-        "defence_growth",   # ZZZColumnNames.DEFENSEGROWTH_STAT= "stats.defence_growth"
+        "attack",                   # ZZZColumnNames.ATTACK_STAT        = "stats.attack"
+        "attack_growth",            # ZZZColumnNames.ATTACKGROWTH_STAT  = "stats.attack_growth"
+        "hp_max",                   # ZZZColumnNames.HP_STAT            = "stats.hp_max"
+        "hp_growth",                # ZZZColumnNames.HPGROWTH_STAT      = "stats.hp_growth"
+        "defence",                  # ZZZColumnNames.DEFENSE_STAT       = "stats.defence"
+        "defence_growth",           # ZZZColumnNames.DEFENSEGROWTH_STAT = "stats.defence_growth"
+        "element_abnormal_power",   # ZZZColumnNames.ANOMALY_MASTERY    = "stats.element_abnormal_power"
+        "element_mystery",          # ZZZColumnNames.ANOMALY_PROFICIENCY= "stats.element_mystery" 
+        "sp_bar_point",             # Max Energy                        = "stats.sp_bar_point"
+        "sp_recover",               # ZZZColumnNames.ENERGY_REGEN       = "stats.sp_recover"
+        "rp_max",                   # Max "Energy" (Rupture)            = "stats.rp_max"
+        "rp_recover",               # ZZZColumnNames.DECIBEL_REGEN      = "stats.rp_recover"
+        "ep_max",                   # Max "Energy" (Armorer)            = "stats.ep_max"
+        "ep_recover",               # ZZZColumnNames.SHARPNESS_REGEN    = "stats.ep_recover"
     },
 
     # skills — only assist.descriptions used by extract_assist
@@ -89,7 +97,10 @@ ZZZ_COLUMNS: Final[Sequence[str]] = [
 
     CharacterTableColumnNames.ATKMAX, 
     CharacterTableColumnNames.HPMAX, 
-    CharacterTableColumnNames.DEFMAX, 
+    CharacterTableColumnNames.DEFMAX,
+    ZZZColumnNames.ANOMALY_MASTERY,
+    ZZZColumnNames.ANOMALY_PROFICIENCY,
+    ZZZColumnNames.REGEN,
     ZZZColumnNames.ASCENSIONSTAT1, 
     ZZZColumnNames.ASCENSIONSTAT2, 
     ZZZColumnNames.ASSISTTYPE, 
@@ -122,3 +133,9 @@ ZZZ_STATS_COLUMNS: Final[Mapping] = {
         ZZZColumnNames.ASCENSIONKEY
     ],
 }
+
+ZZZ_REGEN_COLUMNS: Final[Sequence[str]] = [
+    ZZZColumnNames.ENERGY_REGEN,
+    ZZZColumnNames.DECIBEL_REGEN,
+    ZZZColumnNames.SHARPNESS_REGEN
+]
