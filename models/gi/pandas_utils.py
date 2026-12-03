@@ -1,18 +1,17 @@
-import pandas as pd
-import time
-import random
+import json
 from datetime import datetime
 from collections import defaultdict
 from collections.abc import Mapping
-from deep_translator import GoogleTranslator, MyMemoryTranslator
-# from deep_translator import MyMemoryTranslator
-from deep_translator.exceptions import TranslationNotFound, RequestError, TooManyRequests
-from tqdm import tqdm
-from loguru import logger
-
+from pathlib import Path
 from typing import Any, Optional
-from ambr.enums import SpecialStat
 
+import cutlet
+import pandas as pd
+from ambr.enums import SpecialStat
+from loguru import logger
+from tqdm import tqdm
+
+from models.general.constants import NONE_TEXT
 from models.general.enums import CharacterTableColumnNames
 from models.general.pandas_utils import extract_birthday, normalize_json
 from .enums import GIColumnNames
@@ -22,6 +21,9 @@ from .constants import (
     GI_STATS_COLUMNS,
     GI_BIRTHDAY_COLUMNS,
 )
+
+_VA_MAPPINGS_PATH = Path(__file__).with_name("va_mappings.json")
+_VA_PLACEHOLDERS = {"——", "-"}
 
 def convert_special_enums(dataFrame: pd.DataFrame) -> None:
     """function to extract special stats of GI characters
@@ -46,76 +48,83 @@ def convert_release_time(dataFrame: pd.DataFrame) -> None:
         lambda x: datetime.fromisoformat(x).date()
     )
 
+def _load_va_mappings() -> dict[str, str]:
+    """Load the curated raw-JP-to-English voice actor mapping table."""
+    if not _VA_MAPPINGS_PATH.is_file():
+        return {}
+    with _VA_MAPPINGS_PATH.open("r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+def _romanize_single_va(name: str, katsu: cutlet.Cutlet) -> str:
+    """Romanize a single VA name via cutlet, swapping 2-word names to Given Family order."""
+    if not name or name in _VA_PLACEHOLDERS:
+        return NONE_TEXT
+    if name.isascii():
+        return name
+
+    romaji = katsu.romaji(name).strip()
+    tokens = romaji.split()
+    if len(tokens) == 2:
+        return f"{tokens[1]} {tokens[0]}"
+    return romaji or name
+
+
+def _romanize_unseen_va(name: str, katsu: cutlet.Cutlet) -> str:
+    """Romanize an unmapped JP VA string offline, handling placeholders and '&'-joined pairs."""
+    stripped = name.strip()
+    if not stripped or stripped in _VA_PLACEHOLDERS:
+        return NONE_TEXT
+
+    parts = [part.strip() for part in stripped.split("&") if part.strip()]
+    if not parts:
+        return NONE_TEXT
+    return " & ".join(_romanize_single_va(part, katsu) for part in parts)
+
+
 def convert_jp_va(dataFrame: pd.DataFrame) -> None:
-    """function to convert the japanese voice actor of GI characters to english names using Google Translate with fallback to MyMemory Translation. 
-    Translations may not be accurate. Uses tqdm to show progress of translations.
+    """Convert GI Japanese voice actor names to English offline via curated lookup and cutlet fallback.
 
     Args:
         dataFrame (pd.DataFrame): DataFrame Object containing GI character information
     """
-    mymemory_translator = MyMemoryTranslator(source="ja-JP", target="en-US")
-    google_translator = GoogleTranslator(source="ja")
-
-    # 1. Extract raw Japanese names first to avoid nested lambda issues
     jp_names = dataFrame[GIColumnNames.CHARACTER_VOICE].str[2].apply(
         lambda x: x[GIColumnNames.VOICE_ACTOR] if isinstance(x, dict) else None
     )
-    
-    translated_names = []
-    use_mymemory = False  # State flag to track permanent engine switch
+
+    va_mappings = _load_va_mappings()
+    unique_names = [
+        str(name).strip()
+        for name in jp_names.dropna().unique()
+        if str(name).strip()
+    ]
 
     logger.remove()
     logger.add(
         lambda msg: tqdm.write(msg, end=""),
         colorize=True,
-        level="ERROR"
+        level="WARNING"
     )
-    
-    # 2. Process names sequentially with error handling
-    for name in tqdm(jp_names, desc="Translating VA Names", unit="name"):
-        if pd.isna(name) or not str(name).strip():
-            translated_names.append(name)
-            continue
-            
-        name_str = str(name)
-        translated_text = name_str
 
-        # --- PATH A: Permanent Switch Active (MyMemory Only) ---
-        if use_mymemory:
-            try:
-                time.sleep(random.uniform(1.0, 2.0))
-                translated_text = mymemory_translator.translate(name_str)
-            except Exception as e:
-                logger.error(f"MyMemory failed for '{name_str}': {e}")
-                # Fallback to original Japanese if both fail
-            translated_names.append(translated_text)
+    resolved: dict[str, str] = {}
+    katsu: Optional[cutlet.Cutlet] = None
+
+    for name_str in tqdm(unique_names, desc="Resolving VA Names", unit="name"):
+        if name_str in va_mappings:
+            resolved[name_str] = va_mappings[name_str]
             continue
-        
-        # --- PATH B: Primary Engine (Google with Fallback) ---
-        try:
-            time.sleep(random.uniform(0.5, 1.2)) 
-            translated_text = google_translator.translate(name_str)
-            
-        except (TooManyRequests, RequestError) as e:
-            # Trigger the permanent engine change instantly
-            tqdm.write(f"[Google Blocked] Rate limit hit on '{name_str}'. Switching to MyMemory permanently.")
-            use_mymemory = True 
-            
-            # Immediately process the current failed row with MyMemory
-            try:
-                time.sleep(1.5)
-                translated_text = mymemory_translator.translate(name_str)
-            except Exception:
-                pass # Keeps original name if fallback fails right away
-                
-        except Exception:
-            # Catch unexpected non-rate-limit exceptions without switching state
-            pass
-                
-        translated_names.append(translated_text)
-        
-    # 3. Assign the stable results back to the DataFrame
-    dataFrame[GIColumnNames.JP_VA] = translated_names
+
+        if katsu is None:
+            katsu = cutlet.Cutlet()
+            katsu.use_foreign_spelling = False
+
+        romanized = _romanize_unseen_va(name_str, katsu)
+        logger.warning(f"[cutlet fallback] Unmapped JP VA '{name_str}' -> '{romanized}'\n")
+        resolved[name_str] = romanized
+
+    dataFrame[GIColumnNames.JP_VA] = jp_names.apply(
+        lambda x: resolved[str(x).strip()] if pd.notna(x) and str(x).strip() else x
+    )
 
 def extract_max_hp_atk_def(dataFrame: pd.DataFrame, curve_data: Mapping) -> None:
     """function to extract the max stats of GI characters

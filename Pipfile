@@ -6,7 +6,8 @@ name = "pypi"
 [packages]
 pandas = "*"
 multipledispatch = "*"
-deep-translator = "*"
+cutlet = "*"
+unidic-lite = "*"
 hakushin-py = {git = "https://github.com/seriaati/hakushin-py.git"}
 atlasacademy-py = {git = "https://github.com/Max-Xie-593/FGOAtlasAcademyAPI.git"}
 ambr-py = "*"
