@@ -14,20 +14,20 @@ id,name,jp_va,info.title,region,info.native,info.constellation,birthday,release,
 10000026,Xiao,Yoshitsugu Matsuoka,Vigilant Yaksha,LIYUE,Liyue Adeptus,Alatus Nemeseos,Apr 17,2021-02-01,5,POLE,ANEMO,12735.7472,349.2004,799.2965,CRIT_RATE,70.0
 10000027,Ningguang,Sayaka Ohara,Eclipsing Star,LIYUE,Liyue Qixing,Opus Aequilibrium,Aug 26,2020-09-27,4,CATALYST,GEO,9787.4236,212.3972,573.3181,GEO_DMG_BONUS,40.0
 10000029,Klee,Misaki Kuno,Fleeing Sunlight,MONDSTADT,Knights of Favonius,Trifolium,Jul 27,2020-09-27,5,CATALYST,PYRO,10286.565,310.9319,614.8435,PYRO_DMG_BONUS,60.0
-10000030,Zhongli,Tomoaki Maeno,Vago Mundo,LIYUE,Liyue Harbor,Lapis Dei,Dec 31,2020-12-01,5,POLE,GEO,14695.0932,251.1373,737.8122,GEO_DMG_BONUS,40.0
+10000030,Zhongli,Tomoaki Maeno,Vago Mundo,LIYUE,Liyue Harbor,Lapis Dei,Dec 31,2020-12-02,5,POLE,GEO,14695.0932,251.1373,737.8122,GEO_DMG_BONUS,40.0
 10000031,Fischl,Maaya Uchida & Yasunori Masuya,Prinzessin der Verurteilung!,MONDSTADT,Adventurers' Guild,Corvus,May 27,2020-09-27,4,BOW,ELECTRO,9189.3029,244.2568,593.7937,ATTACK,60.0
 10000032,Bennett,Ryota Osaka,Trial by Fire,MONDSTADT,Adventurers' Guild,Rota Calamitas,Feb 29,2020-09-27,4,SWORD,PYRO,12397.4036,191.1575,771.2493,ENERGY_RECHARGE,60.0
-10000033,Tartaglia,Ryohei Kimura,Childe,FATUI,Fatui,Monoceros Caeli,Jul 20,2020-11-10,5,BOW,HYDRO,13103.1246,301.3648,814.6676,HYDRO_DMG_BONUS,60.0
+10000033,Tartaglia,Ryohei Kimura,Childe,FATUI,Fatui,Monoceros Caeli,Jul 20,2020-11-11,5,BOW,HYDRO,13103.1246,301.3648,814.6676,HYDRO_DMG_BONUS,60.0
 10000034,Noelle,Kanade Takao,Chivalric Blossom,MONDSTADT,Knights of Favonius,Parma Cordis,Mar 21,2020-09-27,4,CLAYMORE,GEO,12071.1554,191.1575,798.5502,DEFENSE,60.0
 10000035,Qiqi,Yukari Tamura,Icy Resurrection,LIYUE,Bubu Pharmacy,Pristina Nola,Mar 3,2020-09-27,5,SWORD,CRYO,12368.3699,287.0141,922.2652,HEAL_BONUS,80.0
 10000036,Chongyun,Soma Saito,Frozen Ardor,LIYUE,Tianheng Thaumaturges,Nubis Caesor,Sep 7,2020-09-27,4,CLAYMORE,CRYO,10983.6643,223.0171,648.3954,ATTACK,40.0
 10000037,Ganyu,Reina Ueda,Plenilune Gaze,LIYUE,Yuehai Pavilion,Sinae Unicornis,Dec 2,2021-01-12,5,BOW,CRYO,9796.7288,334.8497,630.2146,CRITI_DMG,60.0
 10000038,Albedo,Kenji Nojima,Kreideprinz,MONDSTADT,Knights of Favonius,Princeps Cretaceus,Sep 13,2020-12-21,5,SWORD,GEO,13225.5836,251.1373,876.152,GEO_DMG_BONUS,40.0
-10000039,Diona,Shiori Izawa,Kätzlein Cocktail,MONDSTADT,The Cat's Tail,Feles,Jan 18,2020-11-10,4,BOW,CRYO,9569.9253,212.3972,600.6189,CRYO_DMG_BONUS,80.0
+10000039,Diona,Shiori Izawa,Kätzlein Cocktail,MONDSTADT,The Cat's Tail,Feles,Jan 18,2020-11-11,4,BOW,CRYO,9569.9253,212.3972,600.6189,CRYO_DMG_BONUS,80.0
 10000041,Mona,Yoshimi Obara,Astral Reflection,MONDSTADT,Mondstadt,Astrolabos,Aug 31,2020-09-27,5,CATALYST,HYDRO,10409.024,287.0141,653.2712,ENERGY_RECHARGE,60.0
 10000042,Keqing,Eri Kitamura,Driving Thunder,LIYUE,Liyue Qixing,Trulla Cementarii,Nov 20,2020-09-27,5,SWORD,ELECTRO,13103.1246,322.8908,799.2965,CRITI_DMG,40.0
 10000043,Sucrose,Akane Fujita,Harmless Sweetie,MONDSTADT,Knights of Favonius,Ampulla,Nov 26,2020-09-27,4,CATALYST,ANEMO,9243.6775,169.9178,702.9972,ANEMO_DMG_BONUS,80.0
-10000044,Xinyan,Chiaki Takahashi,Blazing Riff,LIYUE,"""The Red Strings""",Fila Ignium,Oct 16,2020-12-01,4,CLAYMORE,PYRO,11201.1621,248.5047,798.5502,ATTACK,60.0
+10000044,Xinyan,Chiaki Takahashi,Blazing Riff,LIYUE,"""The Red Strings""",Fila Ignium,Oct 16,2020-12-02,4,CLAYMORE,PYRO,11201.1621,248.5047,798.5502,ATTACK,60.0
 10000045,Rosaria,Ai Kakuma,Thorny Benevolence,MONDSTADT,Church of Favonius,Spinea Corona,Jan 24,2021-04-06,4,POLE,CRYO,12288.6544,240.0088,709.8224,ATTACK,60.0
 10000046,Hu Tao,Rie Takahashi,Fragrance in Thaw,LIYUE,Wangsheng Funeral Parlor,Papilio Charontis,Jul 15,2021-03-02,5,POLE,PYRO,15552.3066,106.4344,876.152,CRITI_DMG,60.0
 10000047,Kaedehara Kazuha,Nobunaga Shimazaki,Scarlet Leaves Pursue Wild Waves,INAZUMA,The Crux,Acer Palmatum,Oct 29,2021-06-29,5,SWORD,ANEMO,13348.0428,296.5812,806.9821,ELEMENTAL_MASTERY,60.0
