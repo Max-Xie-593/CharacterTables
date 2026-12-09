@@ -94,7 +94,7 @@ def render_character_inspector(
             t1, t2 = st.columns(2)
             with t1:
                 st.markdown("**Team Conditions:**")
-                for i in range(1, 4):
+                for i in range(1, 5):
                     cond = char.get(f"team_condition_{i}")
                     if pd.notna(cond) and cond != "None":
                         st.markdown(f"- `{cond}`")
