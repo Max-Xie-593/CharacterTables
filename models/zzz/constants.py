@@ -106,7 +106,8 @@ ZZZ_COLUMNS: Final[Sequence[str]] = [
     ZZZColumnNames.ASSISTTYPE, 
     ZZZColumnNames.TEAMCONDITION1, 
     ZZZColumnNames.TEAMCONDITION2, 
-    ZZZColumnNames.TEAMCONDITION3, 
+    ZZZColumnNames.TEAMCONDITION3,
+    ZZZColumnNames.TEAMCONDITION4,
 ]
 
 ZZZ_INCOMPLETE_CHARACTER_IDS: Final[Sequence[int]] = [

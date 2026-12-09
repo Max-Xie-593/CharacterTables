@@ -39,4 +39,5 @@ class ZZZColumnNames(StrEnum):
     TEAMCONDITION1 = "team_condition_1" # self_created
     TEAMCONDITION2 = "team_condition_2" # self_created
     TEAMCONDITION3 = "team_condition_3" # self_created
+    TEAMCONDITION4 = "team_condition_4" # self_created
     REGEN = "regen_rate" # self_created
