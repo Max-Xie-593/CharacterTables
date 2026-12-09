@@ -65,7 +65,7 @@ def render_umamusu_view(raw_df: pd.DataFrame) -> None:
         st.caption(f"Showing **{len(df)}** of **{len(raw_df)}** characters.")
         display_cols = [
             "id", "name", "rarity", "item_data.version", "item_data.title",
-            "char_data.height", "char_data.va_en",
+            "char_data.va_en", "char_data.height", 
             "base_speed", "base_stamina", "base_power", "base_guts", "base_wit",
             "turf_aptitude", "dirt_aptitude", 
             "sprint_aptitude", "mile_aptitude", "medium_aptitude", "long_aptitude", 
