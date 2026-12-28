@@ -121,7 +121,9 @@ id,name,jp_va,info.title,region,info.native,info.constellation,birthday,release,
 10000137,Valeriy,Makoto Furukawa,Fort Fulguration,SNEZHNAYA,Fatui Grenadier Guards First Regiment,Ursus Magnus,Mar 24,2026-11-02,4,SWORD,ELECTRO,10004.9214,254.8766,702.9972,ATTACK,60.0
 10000140,Vodyanitsa,Kanae Itō,Lingering Siren-Song,SNEZHNAYA,Korolevskiy Troupe,Piscicula Aurea,Mar 29,2026-09-21,5,CATALYST,HYDRO,14817.5521,107.6303,484.1893,HP,60.0
 10000143,Vesna,Aya Hirano,Snowy Banquet's Sharp Blade,SNEZHNAYA_STAR,Druzhna,Amentum Vernum,Feb 4,2026-09-21,5,SWORD,ANEMO,13262.3221,353.984,730.1267,CRIT_RATE,60.0
+10000147,Danica,Yumi Hara,Winter Palace's Attendant Shadow,SNEZHNAYA_STAR,Zapolyarny Palace,Orcinus Orca,Apr 9,2026-12-14,5,CLAYMORE,ELECTRO,13041.8951,337.2415,776.2399,ATTACK,60.0
 10000148,Alyosha,Gen Sato,Swift-Striding Hound,SNEZHNAYA,Snezhnaya,Canis Borzoides,Feb 9,2026-08-10,4,POLE,ELECTRO,11962.4065,265.4965,702.9972,ENERGY_RECHARGE,70.0
+10000149,Anastasya,Haruka Tomatsu,Frostcrown Revival,SNEZHNAYA_STAR,Court of the Pale Star,Autocratrix Anastasis,Dec 22,2026-12-14,5,BOW,CRYO,12735.7472,356.3758,778.5456,CRITI_DMG,50.0
 10000150,Odette,Sumire Uesaka,Swirling Snow,SNEZHNAYA_STAR,Korolevskiy Troupe,Cygnus Olor,Feb 20,2026-08-10,5,SWORD,CRYO,12980.6656,334.8497,786.9997,CRITI_DMG,60.0
 10000005-pyro,Traveler,Shun Horie & Aoi Koga,,MAINACTOR,-,Viator,None 0,2025-01-01,5,SWORD,PYRO,10874.9149,212.3972,682.5215,ATTACK,70.0
 10000005-hydro,Traveler,Shun Horie & Aoi Koga,,MAINACTOR,-,Viator,None 0,2023-07-23,5,SWORD,HYDRO,10874.9149,212.3972,682.5215,ATTACK,80.0
