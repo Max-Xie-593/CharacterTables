@@ -62,4 +62,4 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "chore(data): auto-update character tables [skip ci]"
-          file_pattern: "data/**/cleaned/*.csv"
+          file_pattern: "data/**/cleaned/*.csv models/gi/va_mappings.json"

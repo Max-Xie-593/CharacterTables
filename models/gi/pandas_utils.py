@@ -56,6 +56,13 @@ def _load_va_mappings() -> dict[str, str]:
         return json.load(file)
 
 
+def _save_va_mappings(va_mappings: Mapping[str, str]) -> None:
+    """Persist the updated raw-JP-to-English voice actor mapping table."""
+    with _VA_MAPPINGS_PATH.open("w", encoding="utf-8") as file:
+        json.dump(va_mappings, file, ensure_ascii=False, indent=4)
+        file.write("\n")
+
+
 def _romanize_single_va(name: str, katsu: cutlet.Cutlet) -> str:
     """Romanize a single VA name via cutlet, swapping 2-word names to Given Family order."""
     if not name or name in _VA_PLACEHOLDERS:
@@ -108,6 +115,7 @@ def convert_jp_va(dataFrame: pd.DataFrame) -> None:
 
     resolved: dict[str, str] = {}
     katsu: Optional[cutlet.Cutlet] = None
+    mappings_updated = False
 
     for name_str in tqdm(unique_names, desc="Resolving VA Names", unit="name"):
         if name_str in va_mappings:
@@ -121,6 +129,11 @@ def convert_jp_va(dataFrame: pd.DataFrame) -> None:
         romanized = _romanize_unseen_va(name_str, katsu)
         logger.warning(f"[cutlet fallback] Unmapped JP VA '{name_str}' -> '{romanized}'\n")
         resolved[name_str] = romanized
+        va_mappings[name_str] = romanized
+        mappings_updated = True
+
+    if mappings_updated:
+        _save_va_mappings(va_mappings)
 
     dataFrame[GIColumnNames.JP_VA] = jp_names.apply(
         lambda x: resolved[str(x).strip()] if pd.notna(x) and str(x).strip() else x
